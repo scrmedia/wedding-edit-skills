@@ -56,6 +56,26 @@ filmstrips and reading them). They can keep editing in the meantime.
    this plan show what they added, removed and re-trimmed. Fold what you learn into their house style file.
 10. **Report** keep counts per section, judgement calls, and anything you couldn't see well enough to judge.
 
+## Models and usage
+
+Reading the sheets takes most of a cull's tokens. The scripts run the same on any model. Use the larger model
+only where it changes the result.
+
+| Work | Who does it |
+|---|---|
+| Inventory, motion scan, sheets, `check_plan.py`, build, verify, deliver | Main session. These are scripts and MCP calls, so a subagent saves nothing |
+| Reading the sheets and writing one part's plan (step 4) | A subagent with `model: "sonnet"`, `effort: "medium"` |
+| Mechanical lookups: paging `get_sequence_structure`, listing bins, tallying a dump | A subagent with `model: "haiku"` |
+| A failure nothing here covers, such as an import that crashes or a script that doesn't fit this footage | Main session |
+
+Sonnet culls haven't been blind tested against Opus culls yet. Before relying on them, run the
+learning-edit-style blind test on a wedding the editor has already culled, once with each model. If a Sonnet
+part comes back with keep rates outside the guide, or with picks you'd have dropped, re-run that part on Opus.
+
+The editor chooses the main session's model in the model picker. Tell them up front that a routine wedding runs
+fine on Sonnet, or on Opus at medium effort. Opus at high effort pays off on the first wedding with new cameras,
+a new audio set-up or a Premiere update, because those break things in new ways.
+
 ## What to keep
 
 - **Faces and something happening:** a laugh, a hug, a reaction, hair and makeup close-ups. Candid beats posed.

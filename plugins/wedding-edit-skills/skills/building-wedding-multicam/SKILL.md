@@ -31,6 +31,19 @@ Read `~/.claude/wedding-edit-style.md` before step 1. Its pace, camera roles and
    points and mics they changed. Fold what you learn into their house style file.
 9. **Report** what XML didn't carry (every effect on the nest's angle clips, such as Lumetri and Motion, and their audio presets), any judgement calls, and that playback is unwatched.
 
+## Models and usage
+
+Syncing, transcripts, motion scans, the plan checks and the build are scripts, so they run the same on any model. Spend the larger model on the plan and on failures.
+
+| Work | Who does it |
+|---|---|
+| Scripts, imports, verification | Main session |
+| Surveying the angles (step 3) and reviewing `plan_sheet.py` sheets, one subagent per angle or section | A subagent with `model: "sonnet"`, `effort: "medium"` |
+| Paging `get_sequence_structure`, reading dumps | A subagent with `model: "haiku"` |
+| Writing the plan, and any XML or import failure | Main session |
+
+The editor chooses the main session's model. A routine ceremony runs fine on Sonnet, or on Opus at medium effort. Opus at high effort pays off on the first wedding with a new camera or audio set-up, or after a Premiere update.
+
 ## Ceremony
 
 - **Starts** at the call to stand; **ends** with the kiss and applause. Then a short tail from loose camera files: a few seconds of the signing, the confetti exit with camera sound, a fade to black.

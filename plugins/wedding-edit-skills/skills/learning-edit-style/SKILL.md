@@ -29,8 +29,8 @@ skills' scripts are in `${CLAUDE_PLUGIN_ROOT}/skills/<skill>/scripts/`.
    inventory.json style/`. It writes `their_plan.json` (their cull in plan form) and prints keep rates, select
    lengths, trims, colours and clip order per moment. Then look at what they kept against what they dropped:
    `cull_strips.py "inventory.json:<Moment>" style/selects.json sheets/<moment>` boxes their kept ranges in
-   green. Read the sheets for each moment, or one subagent per part of the day, and note where their taste
-   differs from the culling skill's rules. *Done when* every moment has a keep rate and a sentence on what they
+   green. Read the sheets for each moment, or one subagent per part of the day (`model: "sonnet"`), and note
+   where their taste differs from the culling skill's rules. *Done when* every moment has a keep rate and a sentence on what they
    keep and drop.
 4. **Measure ceremony and speeches** (if they gave you those cuts): `prproj_dump.py` the nest and the cut, then
    read shot lengths, angle shares and open mics per section the way `compare_cuts.py` reports them. Compare
@@ -42,8 +42,10 @@ skills' scripts are in `${CLAUDE_PLUGIN_ROOT}/skills/<skill>/scripts/`.
    Leave out what you couldn't measure, so it falls back to the defaults. Show the editor the file and ask
    what's wrong. *Done when* they agree with it.
 7. **Blind test one part of the day.** Give a subagent only the culling skill, the inventory and the raw media
-   for one part (Reception is a good one: lots of moments). Its prompt must forbid reading `style/`, the
-   project file and `their_plan.json`. It writes `blind_plan.json`. Score it:
+   for one part (Reception is a good one: lots of moments), on the model that live culls will use
+   (`model: "sonnet"` by default). The score holds only for that model, so run the test once per model if the
+   editor wants to compare Sonnet and Opus. Its prompt must forbid reading `style/`, the project file and
+   `their_plan.json`. It writes `blind_plan.json`. Score it:
    `compare_cull.py blind_plan.json style/selects.json inventory.json`. Recall well above chance on the
    portraits, guests and group photos, and ranges overlapping by 0.5 or more, means the style file works. Where
    it misses, find the pattern, add it to the house style file, and say so.

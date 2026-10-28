@@ -81,6 +81,11 @@ Allow time. Learning your style or culling a full wedding takes one to three hou
 the background while Claude makes and reads filmstrips of every clip, so you can keep working in Premiere. Big
 weddings also take a good share of your Claude plan's usage, because Claude looks at thousands of frames.
 
+To make your usage go further, the skills hand the frame reading to Sonnet subagents and leave the mechanical
+lookups to Haiku. Syncing, filmstrips and builds are scripts, so the model makes no difference to them. A
+routine wedding runs fine with Sonnet, or with Opus at medium effort, in the main session. Keep Opus at high
+effort for the first wedding on new cameras, a new audio set-up or a Premiere update, when things break in new ways.
+
 You can skip step 2 and use the defaults. Expect the cull to look like someone else's, because it is.
 
 ## How it expects your footage

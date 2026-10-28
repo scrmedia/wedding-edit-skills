@@ -15,7 +15,7 @@ Read `~/.claude/wedding-edit-style.md` before step 1. Its section order, first-d
 
 ## Steps
 
-**1. Study the reference doc edit.** Export it to XML (step 5 mechanics) and run `frames.py sequence ref.xml sheet.jpg --tracks 1,2 --every 60`, reading the sheet. Delegate clip-by-clip paging (`get_sequence_structure`) to a subagent. Note per section: content, clip length, track roles (main cut on V1, cutaways and hole-fills on V2, adjustment layers, grain loop), and where music beds run with camera audio under them. *Done when* every section has a name and time range, and you can state what the reference leaves out. One reference left out the full ceremony and speeches, keeping only the signing and confetti exit.
+**1. Study the reference doc edit.** Export it to XML (step 5 mechanics) and run `frames.py sequence ref.xml sheet.jpg --tracks 1,2 --every 60`, reading the sheet. Delegate clip-by-clip paging (`get_sequence_structure`) to a subagent with `model: "haiku"`, since it is mechanical. Note per section: content, clip length, track roles (main cut on V1, cutaways and hole-fills on V2, adjustment layers, grain loop), and where music beds run with camera audio under them. *Done when* every section has a name and time range, and you can state what the reference leaves out. One reference left out the full ceremony and speeches, keeping only the signing and confetti exit.
 
 **2. Settle scope with one AskUserQuestion**, recommended option first:
 - First dance: stacked like the reference (you can do all of it), or a native multicam source sequence (the API cannot switch multicam angles, so the editor switches).
